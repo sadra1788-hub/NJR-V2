@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N J R</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================
+    صفحه ورود
+    ============================================ -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <div class="auth-logo">
+                <span class="logo-njr">NJR</span>
+                <span class="logo-sub">پیامرسان</span>
+            </div>
+            
+            <div class="auth-header">
+                <h2 id="authTitle">ورود به حساب</h2>
+                <p class="auth-desc">به NJR خوش آمدید</p>
+            </div>
+            
+            <form class="auth-form" id="authForm">
+                <div class="form-group" id="nameField" style="display: none;">
+                    <label>نام کامل</label>
+                    <input type="text" id="name" placeholder="نام خود را وارد کنید">
+                </div>
+                
+                <div class="form-group">
+                    <label>نام کاربری</label>
+                    <input type="text" id="username" placeholder="نام کاربری">
+                </div>
+                
+                <div class="form-group">
+                    <label>کلمه عبور</label>
+                    <input type="password" id="password" placeholder="کلمه عبور">
+                </div>
+                
+                <button type="submit" class="auth-btn" id="authButton">ورود</button>
+                
+                <div class="error-message" id="errorMessage"></div>
+            </form>
+            
+            <div class="auth-switch">
+                <span id="switchText">حساب ندارید؟</span>
+                <a id="switchLink">ثبت نام</a>
+            </div>
+            
+            <div class="auth-footer">
+                <span>ساخته شده با ❤️ توسط <strong>SADRA</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    صفحه چت
+    ============================================ -->
+    <div class="chat-container" id="chatContainer">
+        <!-- پنل کاربران -->
+        <div class="users-panel">
+            <div class="users-header">
+                <div class="users-header-logo">
+                    <span class="logo-njr-small">NJR</span>
+                </div>
+                <div class="users-header-actions">
+                    <button class="header-btn" id="themeToggle" title="تغییر تم">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="header-btn" id="profileBtnFromHeader">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="users-tabs">
+                <div class="users-tab active" data-tab="online">آنلاین</div>
+                <div class="users-tab" data-tab="all">همه</div>
+                <div class="users-tab" data-tab="groups">گروه‌ها</div>
+            </div>
+            
+            <div class="users-search">
+                <input type="text" class="search-input" id="userSearch" placeholder="جستجوی کاربران...">
+            </div>
+            
+            <div class="users-list" id="usersList"></div>
+            
+            <div class="users-footer">
+                <span class="online-count" id="onlineCount">۰ آنلاین</span>
+                <span class="made-by">SADRA</span>
+            </div>
+        </div>
+
+        <!-- بخش چت اصلی -->
+        <div class="chat-main">
+            <!-- هدر چت -->
+            <div class="chat-header">
+                <div class="current-chat-info" id="currentChatInfo" style="display: none;">
+                    <div class="current-chat-avatar" id="currentChatAvatar">م</div>
+                    <div class="current-chat-details">
+                        <div class="current-chat-name" id="currentChatName">کاربر</div>
+                        <div class="current-chat-status" id="currentChatStatus">آنلاین</div>
+                        <div class="current-chat-typing" id="typingIndicator" style="display: none;">
+                            <span>در حال تایپ...</span>
+                        </div>
+                    </div>
+                </div>
+                <span class="chat-title" id="chatTitle">NJR</span>
+                <div class="user-info">
+                    <div class="avatar-container" id="headerAvatar">
+                        <div class="avatar" id="userAvatar">م</div>
+                        <div class="verified-badge" id="verifiedBadge" style="display: none;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutButton">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- پیام‌ها -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <i class="fas fa-comments"></i>
+                    <h3>به NJR خوش آمدید</h3>
+                    <p>کاربری را از لیست سمت چپ انتخاب کنید</p>
+                </div>
+            </div>
+            
+            <!-- نوار پایین چت -->
+            <div class="chat-input-wrapper">
+                <!-- بخش پاسخ به پیام (Reply) -->
+                <div class="reply-preview" id="replyPreview" style="display: none;">
+                    <div class="reply-content">
+                        <div class="reply-sender" id="replySender">کاربر</div>
+                        <div class="reply-text" id="replyText">متن پیام</div>
+                    </div>
+                    <button class="reply-close" id="replyClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="chat-input">
+                    <div class="chat-input-container">
+                        <div class="media-preview" id="mediaPreview">
+                            <img id="previewImage" src="" alt="Preview">
+                            <video id="previewVideo" controls style="display: none;"></video>
+                            <button class="remove-preview" id="removePreview">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <input type="text" id="messageInput" placeholder="پیام خود را بنویسید...">
+                    </div>
+                    <div class="chat-input-actions">
+                        <button class="media-btn" id="emojiBtn" title="استیکر و ایموجی">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        <input type="file" id="videoUpload" accept="video/*" style="display: none;">
+                        <input type="file" id="fileUpload" style="display: none;">
+                        <input type="file" id="audioUpload" accept="audio/*" style="display: none;">
+                        
+                        <button class="media-btn" id="imageBtn" title="ارسال عکس">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button class="media-btn" id="videoBtn" title="ارسال ویدیو">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="media-btn" id="fileBtn" title="ارسال فایل">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                    </div>
+                    <button id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <!-- پنل ایموجی و استیکر -->
+                <div class="emoji-panel" id="emojiPanel" style="display: none;">
+                    <div class="emoji-tabs">
+                        <button class="emoji-tab active" data-emoji-tab="emojis">😊</button>
+                        <button class="emoji-tab" data-emoji-tab="stickers">🧸</button>
+                    </div>
+                    <div class="emoji-grid" id="emojiGrid">
+                        <!-- ایموجی‌ها با جاوااسکریپت پر می‌شوند -->
+                    </div>
+                    <div class="sticker-grid" id="stickerGrid" style="display: none;">
+                        <!-- استیکرها با جاوااسکریپت پر می‌شوند -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    مودال پروفایل
+    ============================================ -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-content">
+            <div class="profile-avatar-container">
+                <div class="profile-avatar" id="profileAvatar">م</div>
+                <button class="change-avatar-btn" id="changeAvatarBtn">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="remove-avatar-btn" id="removeAvatarBtn">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+            </div>
+            <div class="profile-name" id="profileName">
+                نام کاربر
+                <span class="verified-text" id="profileVerifiedBadge" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                </span>
+            </div>
+            <div class="profile-username" id="profileUsername">@username</div>
+            <div class="profile-bio" id="profileBio">بیوگرافی</div>
+            
+            <div class="edit-profile-form" id="editProfileForm">
+                <div class="form-group">
+                    <label>نام کامل</label>
+                    <input type="text" id="editName">
+                </div>
+                <div class="form-group">
+                    <label>بیوگرافی</label>
+                    <textarea id="editBio"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="save-btn" id="saveProfileBtn">ذخیره</button>
+                    <button class="cancel-btn" id="cancelEditBtn">انصراف</button>
+                </div>
+            </div>
+            
+            <div class="profile-actions">
+                <button class="profile-btn secondary" id="editProfileBtn">
+                    <i class="fas fa-edit"></i> ویرایش
+                </button>
+                <button class="profile-btn secondary" id="closeProfile">
+                    <i class="fas fa-times"></i> بستن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    مودال رسانه
+    ============================================ -->
+    <div class="media-modal" id="mediaModal">
+        <div class="media-modal-content">
+            <img id="modalImage" src="" alt="تصویر">
+            <video id="modalVideo" controls style="display: none;"></video>
+            <button class="close-media-modal" id="closeMediaModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+    مودال ایجاد گروه
+    ============================================ -->
+    <div class="group-modal" id="groupModal" style="display: none;">
+        <div class="group-content">
+            <h3>ایجاد گروه جدید</h3>
+            <div class="form-group">
+                <label>نام گروه</label>
+                <input type="text" id="groupName" placeholder="نام گروه را وارد کنید">
+            </div>
+            <div class="form-group">
+                <label>انتخاب اعضا</label>
+                <div class="group-members-select" id="groupMembersSelect">
+                    <!-- اعضا با جاوااسکریپت پر می‌شوند -->
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="save-btn" id="createGroupBtn">ایجاد گروه</button>
+                <button class="cancel-btn" id="cancelGroupBtn">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
